@@ -1,0 +1,82 @@
+{
+  "name": "ambient-theme-switcher",
+  "displayName": "Ambient Theme Switcher",
+  "description": "Automatically switches VS Code theme based on ambient light detected by your MacBook's sensor.",
+  "version": "0.1.0",
+  "publisher": "yash",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ambientThemeSwitcher.toggle",
+        "title": "Toggle Auto Theme Switching",
+        "category": "Ambient Theme"
+      },
+      {
+        "command": "ambientThemeSwitcher.checkNow",
+        "title": "Check Light Level Now",
+        "category": "Ambient Theme"
+      }
+    ],
+    "configuration": {
+      "title": "Ambient Theme Switcher",
+      "properties": {
+        "ambientThemeSwitcher.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic theme switching based on ambient light."
+        },
+        "ambientThemeSwitcher.lightTheme": {
+          "type": "string",
+          "default": "Default Light Modern",
+          "description": "VS Code color theme to use in bright environments."
+        },
+        "ambientThemeSwitcher.darkTheme": {
+          "type": "string",
+          "default": "Default Dark Modern",
+          "description": "VS Code color theme to use in dark environments."
+        },
+        "ambientThemeSwitcher.threshold": {
+          "type": "number",
+          "default": 70000,
+          "description": "Ambient brightness value above which the light theme is applied. The built-in sensor reports ~65536 as baseline and higher values for brighter environments.",
+          "minimum": 0,
+          "maximum": 500000
+        },
+        "ambientThemeSwitcher.pollingInterval": {
+          "type": "number",
+          "default": 5,
+          "description": "How often to check ambient light, in seconds.",
+          "minimum": 2,
+          "maximum": 300
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "npm run check-types && node esbuild.js",
+    "check-types": "tsc --noEmit",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --preserveWatchOutput",
+    "package": "npm run check-types && node esbuild.js --production",
+    "vsce-package": "npm run package && vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^18.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.5.0",
+    "npm-run-all": "^4.1.5"
+  }
+}
